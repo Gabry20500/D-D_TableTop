@@ -22,6 +22,7 @@ namespace Tavolo.Core.Sheets
 
         public static ZerollSheet Parse(string json)
         {
+            if (json == null) throw new SheetFormatException("Scheda vuota.");
             JObject root;
             try
             {
@@ -36,7 +37,7 @@ namespace Tavolo.Core.Sheets
             {
                 throw new SheetFormatException("Scheda non valida: " + e.Message);
             }
-            if ((string)root["formato"] != Formato)
+            if (((root["formato"] as JValue)?.Value as string) != Formato)
                 throw new SheetFormatException($"Formato scheda non supportato: atteso \"{Formato}\".");
             return new ZerollSheet(root);
         }
@@ -84,8 +85,11 @@ namespace Tavolo.Core.Sheets
 
         JObject Dati()
         {
-            if (Root["dati"] is not JObject d) Root["dati"] = d = new JObject();
-            return d;
+            var t = Root["dati"];
+            if (t is JObject d) return d;
+            if (t != null && t.Type != JTokenType.Null)
+                throw new SheetFormatException("Il campo \"dati\" non è un oggetto.");
+            return (JObject)(Root["dati"] = new JObject());
         }
     }
 }
