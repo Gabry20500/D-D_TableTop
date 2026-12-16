@@ -17,6 +17,12 @@ namespace Tavolo.Core.Tests
         }
 
         [Test]
+        public void CellCenter_IgnoresPixelOffset()
+        {
+            Assert.AreEqual(new Vector3(0.5f, -0.5f, 0f), GridMath.CellCenter(new GridSpec(64, 32, 48, 16, 12), new GridPos(0, 0)));
+        }
+
+        [Test]
         public void TryWorldToCell_RoundTripsCenter()
         {
             Assert.IsTrue(GridMath.TryWorldToCell(Grid, GridMath.CellCenter(Grid, new GridPos(3, 7)), out var p));

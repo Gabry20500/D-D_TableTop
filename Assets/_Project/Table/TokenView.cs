@@ -12,8 +12,11 @@ namespace Tavolo.Table
             var tex = Decode(avatarDataUrl);
             var sr = gameObject.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 10;
-            sr.sprite = Sprite.Create(Circle(tex), new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), Size / 0.9f); // 0,9 caselle
-            if (tex != null) return;
+            var hasAvatar = tex != null;
+            var disc = Circle(tex);
+            if (tex != null) Destroy(tex); // copiata nel cerchio
+            sr.sprite = Sprite.Create(disc, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), Size / 0.9f); // 0,9 caselle
+            if (hasAvatar) return;
 
             var go = new GameObject("Iniziale");
             go.transform.SetParent(transform, false);
@@ -36,7 +39,9 @@ namespace Tavolo.Table
             try
             {
                 var tex = new Texture2D(2, 2);
-                return tex.LoadImage(Convert.FromBase64String(dataUrl.Substring(dataUrl.IndexOf(',') + 1))) ? tex : null;
+                if (tex.LoadImage(Convert.FromBase64String(dataUrl.Substring(dataUrl.IndexOf(',') + 1)))) return tex;
+                Destroy(tex);
+                return null;
             }
             catch (FormatException) { return null; }
         }
