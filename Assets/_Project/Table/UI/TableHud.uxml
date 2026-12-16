@@ -3,9 +3,9 @@
   <ui:VisualElement name="hudRoot" class="hud-root" picking-mode="Ignore">
     <ui:Label name="movementLabel" class="movement-label" text="Movimento: 0 caselle" />
     <ui:Label name="resultLabel" class="result-label" picking-mode="Ignore" />
-    <ui:VisualElement name="bar" class="bar">
+    <ui:VisualElement name="bar" class="bar" picking-mode="Ignore">
       <ui:Button name="moveButton" class="hud-button" text="Muovi" />
-      <ui:VisualElement name="actions" class="actions" />
+      <ui:VisualElement name="actions" class="actions" picking-mode="Ignore" />
       <ui:Button name="cancelButton" class="hud-button" text="Annulla" />
       <ui:Button name="endTurnButton" class="hud-button" text="Fine turno" />
     </ui:VisualElement>

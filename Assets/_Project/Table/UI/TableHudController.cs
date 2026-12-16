@@ -44,6 +44,7 @@ namespace Tavolo.Table
             root.Q<Button>("cancelButton").clicked += () => _session.Cancel();
             root.Q<Button>("endTurnButton").clicked += () => _session.ResetMovement(id);
             var actions = root.Q("actions");
+            actions.Clear(); // re-Bind dopo OnDisable: niente pulsanti doppi
             foreach (var c in session.Combatants)
             {
                 if (c.Id != id || c.Stats.Azioni == null) continue;
