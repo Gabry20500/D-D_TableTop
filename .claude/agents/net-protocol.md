@@ -17,4 +17,4 @@ Non-negotiable design rules:
 
 Workflow: write EditMode tests for serialization, validation and reconnection logic with an in-memory transport before touching sockets. Then recompile and run tests with the CLI (`unity:using-unity` skill, `unity-cli` reference), always with `--project-path` for this checkout and `--caller plugin --skill net-protocol`.
 
-Report in at most 10 lines: messages added or changed, tests and result, console status, open risks. Do not commit.
+Report in at most 10 lines: messages added or changed, tests and result, console status, open risks. Commit only when the dispatch asks you to, by path; never push.

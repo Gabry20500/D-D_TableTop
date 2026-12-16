@@ -17,4 +17,4 @@ Workflow:
 
 Unity rules: no `Find`/`GetComponent` in per-frame code; serialize with `[SerializeField] private`; one assembly definition per module as listed in `CLAUDE.md`; no `async void` except Unity event handlers; never edit `.meta` GUIDs by hand; never hand-edit `.unity`/`.prefab` YAML when an Editor is available.
 
-Report in at most 10 lines: files changed, tests added and their result, console status, anything skipped. Do not commit.
+Report in at most 10 lines: files changed, tests added and their result, console status, anything skipped. Commit only when the dispatch asks you to, by path; never push.

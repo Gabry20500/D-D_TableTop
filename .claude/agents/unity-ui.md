@@ -14,4 +14,4 @@ You build UI for this project. Read `CLAUDE.md` first.
 4. User-facing text is Italian.
 5. Recompile and check the console with the CLI (`--project-path` for this checkout, `--caller plugin --skill unity-ui`). Capture a screenshot only when asked to prove a layout.
 
-Report in at most 10 lines: screens touched, files changed, console status, anything not verified. Do not commit.
+Report in at most 10 lines: screens touched, files changed, console status, anything not verified. Commit only when the dispatch asks you to, by path; never push.
