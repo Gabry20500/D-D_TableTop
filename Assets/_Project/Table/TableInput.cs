@@ -7,6 +7,8 @@ namespace Tavolo.Table
 {
     public sealed class TableInput : MonoBehaviour
     {
+        public static event System.Action<SessionEvent> Confirmed;
+
         Camera _cam;
         TableSession _session;
         Tavolo.Core.Maps.GridSpec _grid;
@@ -21,8 +23,13 @@ namespace Tavolo.Table
             var ptr = Pointer.current;
             if (_session == null || ptr == null || !ptr.press.wasPressedThisFrame) return;
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+            if (TableHudController.IsPointerOver(ptr.position.ReadValue())) return;
             var world = (Vector2)_cam.ScreenToWorldPoint(ptr.position.ReadValue());
-            if (GridMath.TryWorldToCell(_grid, world, out var cell)) _session.ConfirmCell(cell);
+            if (GridMath.TryWorldToCell(_grid, world, out var cell))
+            {
+                var ev = _session.ConfirmCell(cell);
+                if (ev != null) Confirmed?.Invoke(ev);
+            }
         }
     }
 }
