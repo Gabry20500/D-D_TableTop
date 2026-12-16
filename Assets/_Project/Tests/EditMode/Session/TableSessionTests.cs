@@ -200,5 +200,34 @@ namespace Tavolo.Core.Tests.Session
             Assert.Throws<ArgumentException>(() => s.Add("b", "B", P(2, 2), Stats()));
             Assert.Throws<ArgumentException>(() => s.Add("b", "B", P(0, 0), Stats()));
         }
+
+        [Test]
+        public void Add_DuringMove_InvalidatesOccupiedDestination()
+        {
+            var s = Session(Map(20, 20));
+            var a = s.Add("a", "A", P(10, 10), Stats());
+            s.BeginMove("a");
+            Assert.IsTrue(s.Highlighted.Contains(P(12, 10)));
+            s.Add("b", "B", P(12, 10), Stats());
+            Assert.IsNull(s.ConfirmCell(P(12, 10)));
+            Assert.AreEqual(P(10, 10), a.Pos);
+            Assert.AreEqual(P(12, 10), s.Combatants[1].Pos);
+        }
+
+        [Test]
+        public void ResetMovement_ActiveInMove_RecomputesHighlight()
+        {
+            var s = Session(Map(20, 20));
+            s.Add("a", "A", P(10, 10), Stats());
+            s.BeginMove("a");
+            s.ConfirmCell(P(12, 10));
+            s.BeginMove("a");
+            Assert.AreEqual(9 * 9 - 1, s.Highlighted.Count);
+            var changed = 0;
+            s.Changed += () => changed++;
+            s.ResetMovement("a");
+            Assert.AreEqual(13 * 13 - 1, s.Highlighted.Count);
+            Assert.AreEqual(1, changed);
+        }
     }
 }

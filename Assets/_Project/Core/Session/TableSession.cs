@@ -66,14 +66,24 @@ namespace Tavolo.Core.Session
                 throw new ArgumentException($"Casella {pos} non valida o occupata.", nameof(pos));
             var c = new Combatant(id, name, pos, stats);
             _combatants.Add(c);
+            if (Mode == HighlightKind.Move) { FillMove(_active); Changed?.Invoke(); } // la nuova pedina occupa una casella
             return c;
         }
 
         public void BeginMove(string combatantId)
         {
             var c = Get(combatantId);
-            var occupied = new HashSet<GridPos>(_combatants.Where(o => o != c).Select(o => o.Pos));
-            Start(c, null, HighlightKind.Move, Pathfinding.Reachable(_map, c.Pos, c.MovementLeftCells, occupied));
+            Start(c, null, HighlightKind.Move, MoveCells(c));
+        }
+
+        Dictionary<GridPos, int> MoveCells(Combatant c) =>
+            Pathfinding.Reachable(_map, c.Pos, c.MovementLeftCells,
+                new HashSet<GridPos>(_combatants.Where(o => o != c).Select(o => o.Pos)));
+
+        void FillMove(Combatant c)
+        {
+            _highlight.Clear();
+            foreach (var kv in MoveCells(c)) _highlight[kv.Key] = kv.Value;
         }
 
         public void BeginAction(string combatantId, string actionId)
@@ -93,6 +103,7 @@ namespace Tavolo.Core.Session
             SessionEvent ev;
             if (Mode == HighlightKind.Move)
             {
+                if (_combatants.Any(o => o != _active && o.Pos.Equals(cell))) return null;
                 ev = new Moved(_active.Id, _active.Pos, cell, cost);
                 _active.Pos = cell;
                 _active.MovementLeftCells -= cost;
@@ -122,6 +133,7 @@ namespace Tavolo.Core.Session
         {
             var c = Get(combatantId);
             c.MovementLeftCells = Units.MetersToCells(c.Stats.VelocitaM);
+            if (Mode == HighlightKind.Move && _active == c) FillMove(c);
             Changed?.Invoke();
         }
 
