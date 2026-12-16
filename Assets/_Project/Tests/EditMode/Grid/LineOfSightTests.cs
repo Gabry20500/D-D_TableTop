@@ -78,5 +78,14 @@ namespace Tavolo.Core.Tests.Grid
             Assert.IsFalse(LineOfSight.HasLine(m, P(-1, 0), P(1, 1)));
             Assert.AreEqual(0, LineOfSight.CellsInRange(m, P(-1, 0), 3).Count);
         }
+
+        [Test]
+        public void CellsInRange_HugeRange_ClampsToMap()
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var cells = LineOfSight.CellsInRange(Map(8, 8), P(3, 3), 1_000_000);
+            Assert.AreEqual(63, cells.Count);
+            Assert.Less(sw.ElapsedMilliseconds, 2000);
+        }
     }
 }

@@ -35,6 +35,8 @@ namespace Tavolo.Core.Tests.Dice
         [TestCase("99999999999d6")]
         [TestCase("1d6+1001")]
         [TestCase("1d6-1001")]
+        [TestCase("1d8+1d6 perforanti")]
+        [TestCase("1d20abc")]
         [TestCase("1d6+99999999999")]
         [TestCase("")]
         [TestCase(null)]

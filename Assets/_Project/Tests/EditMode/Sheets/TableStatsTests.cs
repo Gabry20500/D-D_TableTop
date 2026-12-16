@@ -28,6 +28,10 @@ namespace Tavolo.Core.Tests.Sheets
         }
 
         [Test]
+        public void Load_IntegerOverflow_ThrowsSheetFormat() =>
+            Assert.Throws<SheetFormatException>(() => TableStatsLoader.Load(Sheet(), "{\"versione\":1,\"ca\":99999999999999999999}"));
+
+        [Test]
         public void Load_NoSource_ReturnsNull() => Assert.IsNull(TableStatsLoader.Load(Sheet(), null));
 
         [Test]
@@ -43,6 +47,10 @@ namespace Tavolo.Core.Tests.Sheets
             Assert.Throws<SheetFormatException>(() => TableStatsLoader.Load(Sheet(), "{\"versione\":2}"));
         }
 
+        [TestCase("{\"versione\":1,\"velocitaM\":10001}", "velocitaM")]
+        [TestCase("{\"versione\":1,\"azioni\":[{\"id\":\"a\",\"gittataM\":999999}]}", "gittataM")]
+        [TestCase("{\"versione\":1,\"azioni\":[{\"id\":\"a\",\"gittataLungaM\":1e30}]}", "gittataLungaM")]
+        [TestCase("{\"versione\":1,\"azioni\":[{\"id\":\"a\",\"portataM\":10001}]}", "portataM")]
         [TestCase("{\"versione\":1,\"velocitaM\":-1}", "velocitaM")]
         [TestCase("{\"versione\":1,\"azioni\":[{\"id\":\"a\",\"gittataM\":-3}]}", "gittataM")]
         [TestCase("{\"versione\":1,\"azioni\":[{\"id\":\"a\",\"gittataLungaM\":-3}]}", "gittataLungaM")]

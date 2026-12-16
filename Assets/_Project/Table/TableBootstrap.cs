@@ -33,7 +33,7 @@ namespace Tavolo.Table
 
             var map = Parse(mapPath, () => MapLoader.Parse(File.ReadAllText(Read(mapPath))));
             var sheet = Parse(sheetPath, () => ZerollSheet.Parse(File.ReadAllText(Read(sheetPath))));
-            var stats = Parse(sidecarPath, () => TableStatsLoader.Load(sheet, File.ReadAllText(Read(sidecarPath))))
+            var stats = Parse(sidecarPath, () => TableStatsLoader.Load(sheet, File.Exists(sidecarPath) ? File.ReadAllText(Read(sidecarPath)) : null))
                 ?? throw new InvalidOperationException("Sezione calcolata mancante per " + sheet.Nome);
             if (map.StartPoints.Count == 0) throw new InvalidOperationException("La mappa non ha punti di partenza: " + mapPath);
             var imagePath = Path.Combine(mapDir, map.Image);

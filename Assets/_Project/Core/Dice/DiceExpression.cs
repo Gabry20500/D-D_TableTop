@@ -20,7 +20,7 @@ namespace Tavolo.Core.Dice
     public sealed class DiceExpression
     {
         private static readonly Regex Pattern =
-            new Regex(@"^\s*(\d+)d(\d+)\s*([+-]\s*\d+)?\s*(.*)$", RegexOptions.CultureInvariant | RegexOptions.Singleline);
+            new Regex(@"^\s*(\d+)d(\d+)\s*([+-]\s*\d+)?(?:\s+([^\d+\-\s].*)|\s*)$", RegexOptions.CultureInvariant | RegexOptions.Singleline);
 
         public int Count { get; }
         public int Sides { get; }

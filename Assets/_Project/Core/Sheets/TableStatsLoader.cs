@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -39,7 +40,8 @@ namespace Tavolo.Core.Sheets
 
             TableStats stats;
             try { stats = src.ToObject<TableStats>(Serializer); }
-            catch (JsonException e) { throw new SheetFormatException("Sezione calcolata non valida: " + e.Message); }
+            catch (Exception e) when (e is JsonException || e is OverflowException || e is InvalidCastException)
+            { throw new SheetFormatException("Sezione calcolata non valida: " + e.Message); }
 
             if (stats.Versione != SupportedVersion)
                 throw new SheetFormatException($"Versione della sezione calcolata non supportata: {stats.Versione}.");
@@ -61,7 +63,7 @@ namespace Tavolo.Core.Sheets
 
         static void Check(string field, float? value)
         {
-            if (value.HasValue && !(value.Value >= 0)) // also rejects NaN
+            if (value.HasValue && !(value.Value >= 0 && value.Value <= 10000)) // also rejects NaN/Infinity
                 throw new SheetFormatException($"Valore non valido per \"{field}\": {value}.");
         }
     }

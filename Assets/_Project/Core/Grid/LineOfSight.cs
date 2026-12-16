@@ -41,8 +41,11 @@ namespace Tavolo.Core.Grid
             if (rangeCells < 0) throw new ArgumentOutOfRangeException(nameof(rangeCells));
             var result = new List<GridPos>();
             if (!map.Grid.Contains(from)) return result;
-            for (var r = from.R - rangeCells; r <= from.R + rangeCells; r++)
-                for (var c = from.C - rangeCells; c <= from.C + rangeCells; c++)
+            // long: from +/- rangeCells can overflow int; clamped to the map so a huge range stays cheap
+            var r0 = (int)Math.Max(0, (long)from.R - rangeCells); var r1 = (int)Math.Min(map.Grid.Rows - 1, (long)from.R + rangeCells);
+            var c0 = (int)Math.Max(0, (long)from.C - rangeCells); var c1 = (int)Math.Min(map.Grid.Cols - 1, (long)from.C + rangeCells);
+            for (var r = r0; r <= r1; r++)
+                for (var c = c0; c <= c1; c++)
                 {
                     var p = new GridPos(c, r);
                     if (!p.Equals(from) && map.Grid.Contains(p) && HasLine(map, from, p)) result.Add(p);
