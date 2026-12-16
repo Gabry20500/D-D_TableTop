@@ -53,6 +53,18 @@ namespace Tavolo.Core.Tests.Sheets
             StringAssert.Contains(field, ex.Message);
         }
 
+        [TestCase("{\"versione\":1,\"azioni\":null}", "azioni")]
+        [TestCase("{\"versione\":1,\"azioni\":[null]}", "azioni")]
+        [TestCase("{\"versione\":1,\"risorse\":null}", "risorse")]
+        [TestCase("{\"versione\":1,\"risorse\":[null]}", "risorse")]
+        [TestCase("{\"versione\":1,\"tiriSalvezza\":null}", "tiriSalvezza")]
+        [TestCase("{\"versione\":1,\"abilita\":null}", "abilita")]
+        public void Load_RejectsNullCollections(string json, string field)
+        {
+            var ex = Assert.Throws<SheetFormatException>(() => TableStatsLoader.Load(Sheet(), json));
+            StringAssert.Contains(field, ex.Message);
+        }
+
         [Test]
         public void EscharrSample_Loads()
         {

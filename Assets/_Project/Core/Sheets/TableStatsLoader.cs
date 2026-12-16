@@ -43,6 +43,12 @@ namespace Tavolo.Core.Sheets
 
             if (stats.Versione != SupportedVersion)
                 throw new SheetFormatException($"Versione della sezione calcolata non supportata: {stats.Versione}.");
+            // explicit JSON null overwrites the field initializers
+            if (stats.Azioni == null || stats.Risorse == null || stats.TiriSalvezza == null || stats.Abilita == null)
+                throw new SheetFormatException("Sezione calcolata non valida: \"" +
+                    (stats.Azioni == null ? "azioni" : stats.Risorse == null ? "risorse" : stats.TiriSalvezza == null ? "tiriSalvezza" : "abilita") + "\" è null.");
+            if (stats.Azioni.Contains(null)) throw new SheetFormatException("Sezione calcolata non valida: \"azioni\" contiene un elemento null.");
+            if (stats.Risorse.Contains(null)) throw new SheetFormatException("Sezione calcolata non valida: \"risorse\" contiene un elemento null.");
             Check("velocitaM", stats.VelocitaM);
             foreach (var a in stats.Azioni)
             {
