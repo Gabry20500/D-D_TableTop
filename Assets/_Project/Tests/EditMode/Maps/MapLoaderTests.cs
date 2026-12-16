@@ -74,6 +74,15 @@ namespace Tavolo.Core.Tests.Maps
         }
 
         [Test]
+        public void Load_RejectsOversizedIntegers()
+        {
+            const string big = "99999999999999999999";
+            StringAssert.Contains("versione", Assert.Throws<MapFormatException>(() => MapLoader.Parse(Sample.Replace(@"""versione"":1", @"""versione"":" + big))).Message);
+            StringAssert.Contains("colonne", Assert.Throws<MapFormatException>(() => MapLoader.Parse(Sample.Replace(@"""colonne"":16", @"""colonne"":" + big))).Message);
+            StringAssert.Contains("casellaPx", Assert.Throws<MapFormatException>(() => MapLoader.Parse(Sample.Replace(@"""casellaPx"":64", @"""casellaPx"":" + big))).Message);
+        }
+
+        [Test]
         public void BlocksMovement_OutsideGridIsTrue()
         {
             var m = MapLoader.Parse(Sample);

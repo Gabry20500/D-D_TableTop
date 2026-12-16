@@ -28,7 +28,7 @@ namespace Tavolo.Core.Maps
                 token = JToken.Load(reader);
             if (!(token is JObject root)) throw new MapFormatException("Mappa non valida: la radice non è un oggetto.");
 
-            if (!(root["versione"] is JValue v) || v.Type != JTokenType.Integer || (long)v.Value != SupportedVersion)
+            if (Int(root, "versione") != SupportedVersion)
                 throw new MapFormatException("Versione della mappa non supportata o mancante.");
 
             if (!(root["griglia"] is JObject g)) throw new MapFormatException("Campo \"griglia\" mancante o non valido.");
@@ -84,14 +84,16 @@ namespace Tavolo.Core.Maps
             if (!(o[field] is JValue v) || v.Type != JTokenType.Integer)
                 throw new MapFormatException($"Campo \"{field}\" mancante o non intero.");
             try { return Convert.ToInt32(v.Value); }
-            catch (OverflowException) { throw new MapFormatException($"Valore non valido per \"{field}\"."); }
+            catch (Exception e) when (e is OverflowException || e is InvalidCastException || e is FormatException) { throw new MapFormatException($"Valore non valido per \"{field}\"."); }
         }
 
         static float Num(JObject o, string field)
         {
             if (!(o[field] is JValue v) || (v.Type != JTokenType.Integer && v.Type != JTokenType.Float))
                 throw new MapFormatException($"Campo \"{field}\" mancante o non numerico.");
-            return Convert.ToSingle(v.Value);
+            try { return Convert.ToSingle(v.Value); }
+            catch (Exception e) when (e is OverflowException || e is InvalidCastException || e is FormatException)
+            { throw new MapFormatException($"Valore non valido per \"{field}\"."); }
         }
 
         static string Str(JObject o, string field)
