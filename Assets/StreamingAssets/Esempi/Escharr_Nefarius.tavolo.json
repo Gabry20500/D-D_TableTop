@@ -1,0 +1,31 @@
+{
+  "versione": 1,
+  "ca": 15,
+  "velocitaM": 9,
+  "pfMassimi": 68,
+  "iniziativa": 5,
+  "azioni": [
+    {
+      "id": "arco-lungo",
+      "nome": "Arco lungo +2",
+      "tipo": "attacco",
+      "tiroPerColpire": 12,
+      "danni": "1d8+9 perforanti",
+      "gittataM": 45,
+      "gittataLungaM": 180,
+      "costo": { "munizioni": "Frecce" }
+    },
+    {
+      "id": "spada-corta",
+      "nome": "Spada corta",
+      "tipo": "attacco",
+      "tiroPerColpire": 8,
+      "danni": "1d6+5 perforanti",
+      "portataM": 1.5
+    }
+  ],
+  "risorse": [
+    { "id": "slot-1", "nome": "Slot di 1° livello", "max": 4 },
+    { "id": "slot-2", "nome": "Slot di 2° livello", "max": 3 }
+  ]
+}

@@ -1,0 +1,62 @@
+using System.IO;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
+
+namespace Tavolo.Core.Sheets
+{
+    public static class TableStatsLoader
+    {
+        const int SupportedVersion = 1;
+
+        static readonly JsonSerializer Serializer = new JsonSerializer
+        {
+            ContractResolver = new CamelCasePropertyNamesContractResolver(),
+            MissingMemberHandling = MissingMemberHandling.Ignore
+        };
+
+        /// <summary>La sezione "tavolo" nella scheda ha la precedenza sul sidecar; null se nessuna fonte.</summary>
+        public static TableStats Load(ZerollSheet sheet, string sidecarJsonOrNull)
+        {
+            JObject src = sheet.Root["tavolo"] as JObject;
+            if (src == null && sidecarJsonOrNull != null)
+            {
+                try
+                {
+                    using var reader = new JsonTextReader(new StringReader(sidecarJsonOrNull))
+                    {
+                        DateParseHandling = DateParseHandling.None,
+                        FloatParseHandling = FloatParseHandling.Decimal
+                    };
+                    src = JObject.Load(reader);
+                }
+                catch (JsonException e)
+                {
+                    throw new SheetFormatException("Sezione calcolata non valida: " + e.Message);
+                }
+            }
+            if (src == null) return null;
+
+            TableStats stats;
+            try { stats = src.ToObject<TableStats>(Serializer); }
+            catch (JsonException e) { throw new SheetFormatException("Sezione calcolata non valida: " + e.Message); }
+
+            if (stats.Versione != SupportedVersion)
+                throw new SheetFormatException($"Versione della sezione calcolata non supportata: {stats.Versione}.");
+            Check("velocitaM", stats.VelocitaM);
+            foreach (var a in stats.Azioni)
+            {
+                Check("gittataM", a.GittataM);
+                Check("gittataLungaM", a.GittataLungaM);
+                Check("portataM", a.PortataM);
+            }
+            return stats;
+        }
+
+        static void Check(string field, float? value)
+        {
+            if (value.HasValue && !(value.Value >= 0)) // also rejects NaN
+                throw new SheetFormatException($"Valore non valido per \"{field}\": {value}.");
+        }
+    }
+}
