@@ -1,7 +1,7 @@
 {
   "name": "Tavolo.Core.Tests",
   "rootNamespace": "Tavolo.Core.Tests",
-  "references": ["Tavolo.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["Tavolo.Core", "Tavolo.Table", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

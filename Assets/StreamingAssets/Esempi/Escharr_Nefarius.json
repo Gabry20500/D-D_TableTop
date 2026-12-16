@@ -1,0 +1,355 @@
+{
+  "formato": "zeroll-personaggio",
+  "versione": 1,
+  "esportatoIl": "2026-12-15T22:28:32.432Z",
+  "nome": "Escharr Nefarius",
+  "livello": 8,
+  "avatar": "data:image/jpeg;base64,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",
+  "contesto": {
+    "cartella": "Party Principale",
+    "deleghe": 0
+  },
+  "dati": {
+    "razza": "umano",
+    "background": "eremita",
+    "classi": [
+      {
+        "classe": "ranger",
+        "livello": 8,
+        "sottoclasse": "cacciatore-tenebre"
+      }
+    ],
+    "caratteristiche": {
+      "FOR": 12,
+      "DES": 20,
+      "COS": 14,
+      "INT": 10,
+      "SAG": 14,
+      "CAR": 8
+    },
+    "competenzeAbilita": [
+      "furtivita",
+      "percezione",
+      "sopravvivenza",
+      "acrobazia",
+      "medicina",
+      "religione"
+    ],
+    "maestrieAbilita": [],
+    "aumentiSpesiInPunteggi": 2,
+    "pfTiri": {
+      "ranger": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "stiliCombattimento": {
+      "ranger": [
+        "arciere"
+      ]
+    },
+    "incantesimiAttivi": [],
+    "incantesimiSubiti": [
+      {
+        "id": "d522814d-2ee4-4dc7-9861-38480b0c0333",
+        "nome": "Parola guaritrice",
+        "slug": "parola-guaritrice",
+        "daNome": "Morgan Bryman",
+        "durata": "Istantanea",
+        "quando": "2026-12-08T00:13:35.732Z",
+        "pfCurati": 7,
+        "pagamento": {
+          "patto": false,
+          "livello": 1,
+          "senzaSlot": false
+        },
+        "livelloSlot": 1,
+        "spiegazione": "Una creatura scelta dall'incantatore entro gittata e che egli sia in grado di vedere recupera un ammontare di punti ferita pari a 1d4 + il modificatore di caratteristica da incantatore.",
+        "daCharacterId": "cmtkc04vc00u3s9dt8yo8wjkx",
+        "incantesimoId": "cmspb1yj000av26637pvg8qnm",
+        "concentrazione": false,
+        "modificatoreIncantatore": 4
+      }
+    ],
+    "scelteRazziali": {
+      "aumenti": [
+        "DES",
+        "COS"
+      ],
+      "confermate": true
+    },
+    "sceltePrivilegi": {
+      "Esploratore Nato": {
+        "terreno": [
+          "foresta"
+        ]
+      },
+      "Nemico Prescelto": {
+        "nemico": [
+          "bestie"
+        ]
+      },
+      "Nemico Prescelto e Esploratore Nato migliorati": {
+        "nemico": [
+          "immondi"
+        ],
+        "terreno": [
+          "montagna"
+        ]
+      }
+    },
+    "effettiPrivilegi": {},
+    "compagni": [],
+    "pfAttuali": 22,
+    "pfTemporanei": 0,
+    "pfMassimiBonus": 0,
+    "dadiVitaUsati": {
+      "ranger": 0
+    },
+    "slotUsati": [
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "slotPattoUsati": 0,
+    "risorseUsate": {},
+    "tsMorteSuccessi": 0,
+    "tsMorteFallimenti": 0,
+    "morto": false,
+    "condizioni": [],
+    "ispirazione": false,
+    "trucchettiConosciuti": [],
+    "incantesimiConosciuti": [
+      "cmtlfpjr301errwn8ldcj33uq",
+      "cmtlfpjsf01fdrwn8o8u62w82",
+      "cmspb1ygv009z2663olidjzxi",
+      "cmspb1yji00b32663af4h0la8",
+      "cmspb1zbw00jv2663kny5w8x7"
+    ],
+    "incantesimiPreparati": [],
+    "incantesimiPreferiti": [],
+    "incantesimiDaPergamena": [],
+    "inventario": [
+      {
+        "id": "start_1_12ws42",
+        "nome": "Spada corta",
+        "peso": 1,
+        "rarita": "comune",
+        "quantita": 2,
+        "valoreMo": 10,
+        "catalogoId": "spada-corta",
+        "descrizione": "Spada corta. Arma da guerra da mischia. Danni: 1d6 perforanti. Proprietà: Accurata, Leggera. Costo 10 mo, peso 1 kg."
+      },
+      {
+        "id": "start_2_c6qyfj",
+        "nome": "Dotazione da esploratore (zaino)",
+        "peso": 29.5,
+        "rarita": "comune",
+        "quantita": 1,
+        "valoreMo": 10,
+        "catalogoId": "dotazione-da-esploratore-zaino",
+        "descrizione": "Dotazione da esploratore (zaino). Contiene: Zaino, Giaciglio, Gavetta, Acciarino e pietra focaia, 10x Torcia, 10x Razioni (1 giornata), Otre, Corda di canapa (15 metri). Costo 10 mo, peso complessivo 29,5 kg.",
+        "indossabile": true
+      },
+      {
+        "id": "start_8_yqztlq",
+        "nome": "Borsa da erborista",
+        "peso": 1.5,
+        "rarita": "comune",
+        "quantita": 1,
+        "valoreMo": 5,
+        "catalogoId": "borsa-da-erborista",
+        "descrizione": "Borsa da erborista. Equipaggiamento da avventuriero. Costo 5 mo, peso 1,5 kg."
+      },
+      {
+        "id": "inv_1788448444993_i2zehf",
+        "nome": "Giaco di maglia",
+        "peso": 10,
+        "rarita": "comune",
+        "quantita": 1,
+        "valoreMo": 50,
+        "indossato": true,
+        "catalogoId": "giaco-di-maglia",
+        "descrizione": "Giaco di maglia. Armatura media. Classe Armatura: 13 + modificatore di Des (max 2). Costo 50 mo, peso 10 kg.",
+        "indossabile": true,
+        "richiedeSintonia": false
+      },
+      {
+        "id": "inv_1788448675795_8tgng4",
+        "nome": "Bracciali dell'arciere",
+        "rarita": "non comune",
+        "quantita": 1,
+        "valoreMo": 250,
+        "indossato": true,
+        "catalogoId": "bracciali-dell-arciere",
+        "descrizione": "Quando il personaggio indossa questi bracciali, possiede competenza nell'arco lungo e nell'arco corto e ottiene un bonus di +2 ai tiri per i danni inflitti da attacchi a distanza effettuati con tali armi.",
+        "indossabile": true,
+        "sintonizzato": true,
+        "richiedeSintonia": true
+      },
+      {
+        "id": "inv_1788448706589_k6uyrn",
+        "nome": "Mantello elfico",
+        "rarita": "non comune",
+        "quantita": 1,
+        "valoreMo": 250,
+        "indossato": true,
+        "catalogoId": "mantello-elfico",
+        "descrizione": "Quando il personaggio indossa questo mantello con il cappuccio tirato sulla testa, le prove di Saggezza (Percezione) effettuate per vederlo subiscono svantaggio; il personaggio dispone inoltre di vantaggio alle prove di Destrezza (Furtività) effettuate per nascondersi, in quanto il mantello cambia colore per mimetizzarsi con l'ambiente circostante. Per sollevare o abbassare il cappuccio è richiesta un'azione.",
+        "indossabile": true,
+        "sintonizzato": true,
+        "richiedeSintonia": true,
+        "minutiUsati": 9999
+      },
+      {
+        "id": "inv_1788448781061_fw0513",
+        "nome": "Pietra della buona fortuna (pietrafortuna)",
+        "rarita": "non comune",
+        "effetti": [
+          {
+            "tipo": "bonusTiriSalvezza",
+            "valore": 1
+          }
+        ],
+        "quantita": 1,
+        "valoreMo": 250,
+        "indossato": true,
+        "catalogoId": "pietra-della-buona-fortuna-pietrafortuna",
+        "descrizione": "Mentre il personaggio porta quest'agata levigata sulla sua persona, ottiene un bonus di +1 alle prove di caratteristica e ai tiri salvezza.",
+        "indossabile": true,
+        "sintonizzato": true,
+        "richiedeSintonia": true
+      },
+      {
+        "id": "inv_1788450715574_os7y2i",
+        "nome": "Frecce Perforanti +1d4",
+        "peso": 0.5,
+        "rarita": "comune",
+        "quantita": 15,
+        "valoreMo": 1,
+        "catalogoId": "frecce-20",
+        "descrizione": "Frecce (20). Equipaggiamento da avventuriero. Costo 1 mo, peso 0,5 kg.",
+        "sintonizzato": false,
+        "richiedeSintonia": false
+      },
+      {
+        "id": "inv_1788450733702_gbehhu",
+        "nome": "Frecce Avvelenate +1d4",
+        "peso": 0.5,
+        "rarita": "comune",
+        "quantita": 10,
+        "valoreMo": 1,
+        "catalogoId": "frecce-20",
+        "descrizione": "Frecce (20). Equipaggiamento da avventuriero. Costo 1 mo, peso 0,5 kg.",
+        "sintonizzato": false,
+        "richiedeSintonia": false
+      },
+      {
+        "id": "inv_1788450858917_9g9pst",
+        "nome": "Pergamena  di Passo Velato",
+        "quantita": 1
+      },
+      {
+        "id": "inv_1788450910487_fp8tpm",
+        "nome": "Pergamena di Invisibilitá",
+        "quantita": 1
+      },
+      {
+        "id": "inv_1788453318043_ffu9u2",
+        "nome": "Arco Lungo +2",
+        "rarita": "raro",
+        "quantita": 1,
+        "bonusMagico": 2,
+        "equipaggiato": true,
+        "sintonizzato": false,
+        "richiedeSintonia": false
+      },
+      {
+        "id": "inv_1788697774025_zvwjt6",
+        "nome": "Dispensa Conservante",
+        "peso": 1,
+        "rarita": "non comune",
+        "quantita": 1,
+        "descrizione": "Questa robusta borsa di tela cerata è ricamata con motivi di spighe, grappoli d'uva e pesci argentati. Al suo interno si percepisce sempre una piacevole frescura.\nLa Dispensa Conservante può contenere fino a 45 kg di cibo e bevande non magici. Qualsiasi alimento riposto al suo interno smette di deteriorarsi: non marcisce, non ammuffisce e non viene infestato da parassiti. Il tempo trascorso all'interno della borsa non conta ai fini della conservazione del cibo.\nLa borsa non altera il sapore, la temperatura o le proprietà del cibo quando viene inserito; semplicemente ne arresta il deterioramento finché rimane al suo interno.\nSe un alimento è già avariato quando viene riposto nella Dispensa Conservante, non migliora né torna commestibile.\nLa borsa contiene uno spazio extradimensionale limitato dedicato esclusivamente a cibo. Qualsiasi altro oggetto inserito al suo interno viene immediatamente espulso e cade ai piedi del portatore."
+      },
+      {
+        "id": "inv_1788697790916_ppq5k0",
+        "nome": "Voxofono",
+        "peso": 1,
+        "rarita": "raro",
+        "quantita": 1,
+        "descrizione": "Il Voxofono è un raffinato dispositivo di comunicazione arcana. Ha l'aspetto di un cristallo opaco di forma quasi perfettamente sferica, grande abbastanza da essere tenuto nel palmo di una mano. Quando è inattivo appare freddo e privo di particolari caratteristiche; quando viene utilizzato, invece, il suo nucleo si illumina lentamente di una tenue luce azzurra e la superficie diventa piacevolmente tiepida.\nIl Voxofono permette di comunicare istantaneamente con altri dispositivi dello stesso tipo, trasmettendo voce, immagine e una ricostruzione tridimensionale dell'ambiente circostante. Un Voxofono particolarmente ben realizzato può raggiungere un valore di circa 500 mo."
+      },
+      {
+        "id": "inv_1788697834439_38l83h",
+        "nome": "Mappa con Segnalazioni di Falconridge",
+        "peso": 0,
+        "rarita": "raro",
+        "quantita": 1,
+        "descrizione": "Mappa con le Segnalazioni date dagli avventurieri, nella regione di Falconridge"
+      },
+      {
+        "id": "inv_1788697854732_stb95k",
+        "nome": "Mappa di Claveon",
+        "peso": 0,
+        "rarita": "comune",
+        "quantita": 1,
+        "descrizione": "Una mappa generale del continente di Claveon"
+      }
+    ],
+    "monete": {
+      "mr": 90,
+      "ma": 37,
+      "me": 0,
+      "mo": 37,
+      "mp": 0
+    },
+    "note": "",
+    "privacy": [
+      "puntiFerita",
+      "caratteristiche",
+      "monete",
+      "privilegi",
+      "competenze",
+      "stato",
+      "inventario",
+      "abilita",
+      "incantesimi",
+      "talenti",
+      "profilo"
+    ],
+    "storia": "<div>Escharr nacque nella città di Lurvort, una città al confine tra il regno umano e le terre selvagge infestate dai demoni. I suoi genitori, Tharon e Mira, erano combattenti erranti, mercenari che percorrevano le strade del nord per abbattere mostri, scortare viandanti e difendere villaggi isolati. Quando non erano in missione, insegnavano al figlio a sopravvivere nella natura selvaggia: muoversi senza lasciare tracce, individuare il pericolo prima che fosse troppo tardi e usare l’arco come estensione del proprio corpo.</div><div>Quando la guerra contro i demoni si intensificò, Thareon e Mira decisero di unirsi a una carovana di combattenti diretta verso sud per rinforzare le creste rocciose di Falconridge e rallentare i nemici. Ma durante il tragitto, la carovana fu sorpresa in un passo di montagna da una nebbia innaturale tinta di nero. I pochi superstiti raccontarono di aver visto sagome scure emergere dalla foschia e trascinare via alcuni guerrieri senza lasciare traccia. I genitori di Escharr furono tra i dispersi. Partirono promettendo a Escharr che sarebbero tornati in pochi giorni. Ma non tornarono mai. Nessun corpo fu recuperato, nessun testimone raccontò la loro sorte: spariti senza lasciare traccia. Per Escharr, questo silenzio è peggiore della morte. Una parte di lui crede che possano ancora essere vivi, forse intrappolati altrove… e che trovarli significhi non solo salvarli, ma riportarli indietro dal regno in cui sono finiti.</div><div>Poco dopo, l’Impero dichiarò Lurvort zona proibita, ritenendola troppo esposta agli attacchi demoniaci. Un ordine di evacuazione obbligatoria costrinse l’intera popolazione ad abbandonare case, terre e ricordi. Escharr fu allontanato contro la sua volontà. Tornare in città è troppo pericoloso, ma lui sa che, da qualche parte tra quelle strade abbandonate e oltre la frontiera, potrebbe esserci la chiave per ritrovare i suoi genitori</div>",
+    "talenti": [
+      {
+        "id": "tiratore-scelto",
+        "scelte": {}
+      }
+    ],
+    "linguaggi": [
+      "Elfico",
+      "Nanico"
+    ],
+    "anagrafica": {
+      "eta": "22",
+      "peso": "70",
+      "altezza": "1,72"
+    },
+    "sottorazza": "variante",
+    "attivazioni": [],
+    "segretiMagici": [],
+    "concentrazione": null,
+    "strumentiScelti": [],
+    "effettiTemporanei": []
+  }
+}

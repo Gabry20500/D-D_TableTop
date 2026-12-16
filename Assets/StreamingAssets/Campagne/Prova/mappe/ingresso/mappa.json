@@ -1,0 +1,336 @@
+{
+  "versione": 1,
+  "id": "ingresso",
+  "nome": "Ingresso",
+  "immagine": "immagine.png",
+  "griglia": {
+    "casellaPx": 64,
+    "offsetXPx": 0,
+    "offsetYPx": 0,
+    "colonne": 16,
+    "righe": 12
+  },
+  "caselle": [
+    {
+      "c": 0,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 1,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 1,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 2,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 2,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 3,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 3,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 4,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 4,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 5,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 5,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 6,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 6,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 7,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 7,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 8,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 8,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 9,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 9,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 10,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 10,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 11,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 11,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 12,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 12,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 13,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 13,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 14,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 14,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 0,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 11,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 1,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 1,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 2,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 2,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 3,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 3,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 4,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 4,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 5,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 5,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 6,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 6,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 7,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 7,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 8,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 8,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 9,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 9,
+      "tipo": "muro"
+    },
+    {
+      "c": 0,
+      "r": 10,
+      "tipo": "muro"
+    },
+    {
+      "c": 15,
+      "r": 10,
+      "tipo": "muro"
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "tipo": "muro"
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "tipo": "muro"
+    },
+    {
+      "c": 3,
+      "r": 3,
+      "tipo": "difficile"
+    },
+    {
+      "c": 3,
+      "r": 4,
+      "tipo": "difficile"
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "tipo": "difficile"
+    },
+    {
+      "c": 4,
+      "r": 3,
+      "tipo": "difficile"
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "tipo": "difficile"
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "tipo": "difficile"
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "tipo": "difficile"
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "tipo": "difficile"
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "tipo": "difficile"
+    }
+  ],
+  "partenze": [
+    {
+      "c": 2,
+      "r": 8
+    }
+  ]
+}
