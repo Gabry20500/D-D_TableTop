@@ -17,3 +17,14 @@ Design completo: `docs/superpowers/specs/` (quando presente).
 - Pilota l'Editor con la Unity CLI (`unity command ... --project-path <questo checkout>`), mai un Editor aperto su un altro checkout. Mai `console clear`.
 - Prima di un'API Unity non verificata: agente `unity-docs`.
 - Sub-agent del progetto in `.claude/agents/`: `unity-implementer` (logica), `net-protocol` (rete), `unity-ui` (schermate), `unity-verifier` (test e Play mode), `unity-reviewer` (revisione prima del commit), `unity-docs` (documentazione).
+- Un test che può bloccarsi (cicli su input enormi) gira con `[Timeout]`, mai nell'Editor condiviso senza.
+
+## Git e feature
+- Branch: `main` = versioni stabili (solo da `develop`, a rilascio). `develop` = integrazione. Ogni lavoro nasce da `develop` su un branch suo: `feature/<area>-<cosa>` (es. `feature/net-discovery`), `fix/<cosa>`, `chore/<cosa>`.
+- Una feature = un branch = una Pull Request verso `develop`. Piccola e completa: compila, test verdi, console pulita. Niente lavoro di due feature nello stesso branch.
+- Claude committa a nome dell'utente; **non fa mai push** né apre PR: l'utente pusha da Fork e apre la PR. A fine feature Claude scrive titolo e descrizione della PR (template in `.github/pull_request_template.md`).
+- Prima del merge: `unity-reviewer` sul diff `develop..HEAD`; i problemi importanti si correggono nel branch.
+- Commit piccoli, uno per passo logico, messaggio **in inglese**, imperativo e chiaro: `Add line of sight and range cells`, `Fix wrong total for 1d8+1d6`. Corpo opzionale per il perché. Ultima riga: il `Co-Authored-By` di Claude.
+- Committa per percorso (`git add <file>`), mai `git add -A`: le modifiche che Unity fa da sola a `ProjectSettings/*` non entrano in una feature salvo che la feature le richieda.
+- Binari (png, audio, modelli, font) passano da Git LFS; fine riga e Smart Merge di Unity sono in `.gitattributes`. Ogni nuovo clone esegue una volta:
+  `git lfs install` e `git config merge.unityyamlmerge.driver "\"<Unity>/Editor/Data/Tools/UnityYAMLMerge.exe\" merge -h -p --force %O %B %A %A"`.

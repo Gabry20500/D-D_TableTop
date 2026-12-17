@@ -1,0 +1,51 @@
+# Text: git normalizes line endings. Unity writes its YAML with LF, so keep it LF
+# on every machine (otherwise core.autocrlf rewrites it and Unity rewrites it back).
+* text=auto
+
+*.cs      text diff=csharp
+*.asmdef  text
+*.json    text
+*.md      text
+*.uxml    text
+*.uss     text
+*.tss     text
+*.shader  text
+*.hlsl    text
+
+# Unity YAML: LF + Unity Smart Merge (driver configured per clone, see CLAUDE.md)
+*.unity         text eol=lf merge=unityyamlmerge
+*.prefab        text eol=lf merge=unityyamlmerge
+*.asset         text eol=lf merge=unityyamlmerge
+*.meta          text eol=lf merge=unityyamlmerge
+*.mat           text eol=lf merge=unityyamlmerge
+*.anim          text eol=lf merge=unityyamlmerge
+*.controller    text eol=lf merge=unityyamlmerge
+*.overrideController text eol=lf merge=unityyamlmerge
+*.physicMaterial text eol=lf merge=unityyamlmerge
+*.physicsMaterial2D text eol=lf merge=unityyamlmerge
+*.playable      text eol=lf merge=unityyamlmerge
+*.mask          text eol=lf merge=unityyamlmerge
+*.lighting      text eol=lf merge=unityyamlmerge
+*.spriteatlas   text eol=lf merge=unityyamlmerge
+*.spriteatlasv2 text eol=lf merge=unityyamlmerge
+*.scenetemplate text eol=lf merge=unityyamlmerge
+*.inputactions  text eol=lf
+
+# Binaries: Git LFS
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.psd  filter=lfs diff=lfs merge=lfs -text
+*.tga  filter=lfs diff=lfs merge=lfs -text
+*.tif  filter=lfs diff=lfs merge=lfs -text
+*.exr  filter=lfs diff=lfs merge=lfs -text
+*.wav  filter=lfs diff=lfs merge=lfs -text
+*.mp3  filter=lfs diff=lfs merge=lfs -text
+*.ogg  filter=lfs diff=lfs merge=lfs -text
+*.fbx  filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.ttf  filter=lfs diff=lfs merge=lfs -text
+*.otf  filter=lfs diff=lfs merge=lfs -text
+*.mp4  filter=lfs diff=lfs merge=lfs -text
+*.zip  filter=lfs diff=lfs merge=lfs -text
+*.dll  filter=lfs diff=lfs merge=lfs -text
